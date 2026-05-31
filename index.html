@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>练字打卡</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="title">练字打卡</h1>
+            <div class="streak-badge">
+                <span class="streak-label">连续打卡</span>
+                <span class="streak-count" id="streakCount">0</span>
+                <span class="streak-label">天</span>
+            </div>
+        </header>
+
+        <main class="main">
+            <section class="heatmap-section">
+                <h2 class="section-title">最近21天</h2>
+                <div class="heatmap-container">
+                    <canvas id="heatmapCanvas"></canvas>
+                    <div class="heatmap-legend">
+                        <span class="legend-label">少</span>
+                        <div class="legend-colors">
+                            <span class="legend-color" style="background: #e5e7eb"></span>
+                            <span class="legend-color" style="background: #9ca3af"></span>
+                            <span class="legend-color" style="background: #6b7280"></span>
+                            <span class="legend-color" style="background: #374151"></span>
+                            <span class="legend-color" style="background: #111827"></span>
+                        </div>
+                        <span class="legend-label">多</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="action-section">
+                <button class="btn-primary" id="addRecordBtn">
+                    <span class="btn-icon">+</span>
+                    添加打卡
+                </button>
+            </section>
+
+            <section class="records-section">
+                <h2 class="section-title">历史记录</h2>
+                <div class="records-list" id="recordsList"></div>
+                <div class="empty-state" id="emptyState">
+                    <p>还没有打卡记录</p>
+                    <p class="empty-hint">点击上方按钮开始第一次打卡吧</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="formModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">添加打卡记录</h3>
+                <button class="modal-close" id="closeFormBtn">&times;</button>
+            </div>
+            <form class="record-form" id="recordForm">
+                <div class="form-group">
+                    <label class="form-label">日期</label>
+                    <input type="date" class="form-input" id="dateInput" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">练习字帖</label>
+                    <div class="input-with-select">
+                        <input type="text" class="form-input" id="copybookInput" list="copybookList" placeholder="输入或选择字帖" required>
+                        <datalist id="copybookList"></datalist>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">练习时长（分钟）</label>
+                        <input type="number" class="form-input" id="durationInput" min="1" placeholder="30" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">练习数量</label>
+                        <div class="quantity-group">
+                            <input type="number" class="form-input" id="quantityInput" min="1" placeholder="50" required>
+                            <select class="form-select" id="quantityTypeSelect">
+                                <option value="words">字</option>
+                                <option value="lines">行</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">自评等级</label>
+                    <div class="rating-group">
+                        <label class="rating-option">
+                            <input type="radio" name="rating" value="excellent" checked>
+                            <span class="rating-label">优</span>
+                        </label>
+                        <label class="rating-option">
+                            <input type="radio" name="rating" value="good">
+                            <span class="rating-label">良</span>
+                        </label>
+                        <label class="rating-option">
+                            <input type="radio" name="rating" value="fair">
+                            <span class="rating-label">中</span>
+                        </label>
+                        <label class="rating-option">
+                            <input type="radio" name="rating" value="poor">
+                            <span class="rating-label">差</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">备注（可选）</label>
+                    <textarea class="form-textarea" id="noteInput" placeholder="写下今天的练习心得..."></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" id="cancelFormBtn">取消</button>
+                    <button type="submit" class="btn-primary">保存</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="detailModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title" id="detailTitle">打卡详情</h3>
+                <button class="modal-close" id="closeDetailBtn">&times;</button>
+            </div>
+            <div class="detail-content" id="detailContent"></div>
+            <div class="detail-actions">
+                <button class="btn-danger" id="deleteRecordBtn">删除记录</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
